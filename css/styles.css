@@ -1,3 +1,31 @@
-h1 {
-    color: red;
+#calc-body {
+    border: 5px solid black;
+    width: 500px;
+    /* display: flex; */
+}
+.display {
+    border-bottom: 3px solid red;
+    padding: 25px;
+    font-size: 25px;
+}
+
+.row {
+    display: flex;
+
+
+}
+.num,
+.op {
+    font-size: 30px;
+    border: 2px solid palegreen;
+    padding: 50px;
+    font-family: monospace;
+}
+
+.column {
+    display: flex;
+    flex-direction: column;
+}
+.buttons {
+    display: flex;
 }

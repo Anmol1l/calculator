@@ -39,3 +39,23 @@ function operate() {
 }
 // operate()
 
+let display = document.querySelector(".display");
+
+
+let numBtn = document.querySelectorAll(".num")
+numBtn.forEach(num => num.addEventListener('click', function() {
+    number = +num.textContent 
+    displayNumber()
+    // display.textContent = number
+}))
+
+
+
+function displayNumber() {
+    display.textContent = number
+}
+
+
+    let OpBtn = document.querySelectorAll(".op")
+    OpBtn.forEach(op => op.addEventListener('click', () => operator = op.textContent ))
+    
