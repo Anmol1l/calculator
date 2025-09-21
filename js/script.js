@@ -20,9 +20,11 @@ function divide (x, y) {
 }
 
 let operator;
+let varNumber
 let numberArr = [];
 let number;
 let anotherNumber = [];
+
 
 function operate() {
     // number = +prompt("num");
@@ -42,19 +44,52 @@ function operate() {
 }
 // operate()
 
-let numbtn = document.querySelectorAll(".num")
-
-    numbtn.forEach(num => num.addEventListener('click', function() {
-        numberArr.push(num.textContent)
-        number = numberArr.join("").replaceAll(" ", "");
-        displayNumber()
-    }))
+let numBtn = document.querySelectorAll(".num");
 
 
+function getNumber1 () {
+numBtn.forEach(num => num.addEventListener('click', function() {
+    numberArr.push(num.textContent);
+    number = +numberArr.join("").replaceAll(" ", "");
+    console.log(number)
+    displayNumber();
 
-let display = document.querySelector(".display");
+}))
+}
+
+
+let displayNum = document.querySelector("#number-display");
+let displayOp = document.querySelector("#operator-display");
 
 function displayNumber() {
-    
-    display.textContent = number
+    displayNum.textContent = number;
+    displayOp.textContent = operator;
+    if (operator)
+    displayNum.textContent = "";        
 }
+
+let opBtn = document.querySelectorAll(".op");
+
+
+function getOperator() {
+    opBtn.forEach(op => op.addEventListener('click', function() {
+        operator = op.textContent;
+        console.log(operator)
+        displayNumber()
+    }))
+}
+getNumber1()
+getOperator()
+
+
+// function getAnotherNumber() {
+//     numBtn.
+// }
+
+
+
+
+// function displayOperator() {
+//     displayOp.textContent = operator;
+//     displayNum.textContent = "";
+// }
