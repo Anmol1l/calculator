@@ -19,7 +19,10 @@ function divide (x, y) {
     return x / y;
 }
 
-let number, operator, anotherNumber;
+let operator;
+let numberArr = [];
+let number;
+let anotherNumber = [];
 
 function operate() {
     // number = +prompt("num");
@@ -39,23 +42,19 @@ function operate() {
 }
 // operate()
 
+let numbtn = document.querySelectorAll(".num")
+
+    numbtn.forEach(num => num.addEventListener('click', function() {
+        numberArr.push(num.textContent)
+        number = numberArr.join("").replaceAll(" ", "");
+        displayNumber()
+    }))
+
+
+
 let display = document.querySelector(".display");
 
-
-let numBtn = document.querySelectorAll(".num")
-numBtn.forEach(num => num.addEventListener('click', function() {
-    number = +num.textContent 
-    displayNumber()
-    // display.textContent = number
-}))
-
-
-
 function displayNumber() {
+    
     display.textContent = number
 }
-
-
-    let OpBtn = document.querySelectorAll(".op")
-    OpBtn.forEach(op => op.addEventListener('click', () => operator = op.textContent ))
-    
