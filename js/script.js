@@ -20,16 +20,13 @@ function divide (x, y) {
 }
 
 let operator;
-let varNumber
 let numberArr = [];
 let number;
-let anotherNumber = [];
-
+let anotherNumberArr = [];
+let anotherNumber;
+let takeNumber1 = true;
 
 function operate() {
-    // number = +prompt("num");
-    // operator = prompt ("op");
-    // anotherNumber = +prompt("num2");
 
     if (operator == "+" )
         add(number, anotherNumber);
@@ -42,18 +39,19 @@ function operate() {
         divide(number, anotherNumber);
 
 }
-// operate()
 
 let numBtn = document.querySelectorAll(".num");
 
 
-function getNumber1 () {
+function gettakeNumber1 () {
 numBtn.forEach(num => num.addEventListener('click', function() {
-    numberArr.push(num.textContent);
-    number = +numberArr.join("").replaceAll(" ", "");
-    console.log(number)
-    displayNumber();
-
+        if (takeNumber1 == true) {
+            
+            numberArr.push(num.textContent);
+            number = +numberArr.join("").replaceAll(" ", "");
+            console.log(number)
+            displayNumber();
+        }
 }))
 }
 
@@ -65,7 +63,9 @@ function displayNumber() {
     displayNum.textContent = number;
     displayOp.textContent = operator;
     if (operator)
-    displayNum.textContent = "";        
+    displayNum.textContent = "";
+    if (takeNumber1 == false)  
+        displayNum.textContent = anotherNumber; 
 }
 
 let opBtn = document.querySelectorAll(".op");
@@ -76,20 +76,20 @@ function getOperator() {
         operator = op.textContent;
         console.log(operator)
         displayNumber()
+        takeNumber1 = false;
     }))
 }
-getNumber1()
+gettakeNumber1()
 getOperator()
 
-
-// function getAnotherNumber() {
-//     numBtn.
-// }
-
-
-
-
-// function displayOperator() {
-//     displayOp.textContent = operator;
-//     displayNum.textContent = "";
-// }
+function getAnotherNumber() {
+    numBtn.forEach(num => num.addEventListener('click', function() {
+        if (takeNumber1 == false) {
+            anotherNumberArr.push(num.textContent);
+            anotherNumber = +anotherNumberArr.join("").replaceAll(" ", "");
+            console.log(anotherNumber);
+            displayNumber();
+        }
+}))
+}
+getAnotherNumber()
