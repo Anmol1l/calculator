@@ -25,20 +25,24 @@ let number;
 let anotherNumberArr = [];
 let anotherNumber;
 let takeNumber1 = true;
+let result;
 
-function operate() {
+function operate(op) {
 
-    if (operator == "+" )
-        add(number, anotherNumber);
-
-    else if (operator == "-")
-        subtract(number, anotherNumber);
-    else if (operator == "*")
-        multiply (number, anotherNumber);
-    else if (operator == "/")
-        divide(number, anotherNumber);
-
+    if (op == " + " ) {
+        result = add(number, anotherNumber);
+    }
+    else if (op == " - "){
+        result = subtract(number, anotherNumber);
+    }
+    else if (op == " * "){
+        result = multiply (number, anotherNumber);
+    }
+    else if (op == " / "){
+        result = divide(number, anotherNumber);
+    }
 }
+
 
 let numBtn = document.querySelectorAll(".num");
 
@@ -50,7 +54,7 @@ numBtn.forEach(num => num.addEventListener('click', function() {
             numberArr.push(num.textContent);
             number = +numberArr.join("").replaceAll(" ", "");
             console.log(number)
-            displayNumber();
+            displayOnScreen();
         }
 }))
 }
@@ -59,13 +63,19 @@ numBtn.forEach(num => num.addEventListener('click', function() {
 let displayNum = document.querySelector("#number-display");
 let displayOp = document.querySelector("#operator-display");
 
-function displayNumber() {
+function displayOnScreen() {
     displayNum.textContent = number;
     displayOp.textContent = operator;
+
     if (operator)
-    displayNum.textContent = "";
+        displayNum.textContent = "";
+
     if (takeNumber1 == false)  
         displayNum.textContent = anotherNumber; 
+
+    if(result)
+        displayNum.textContent = result;
+
 }
 
 let opBtn = document.querySelectorAll(".op");
@@ -75,12 +85,10 @@ function getOperator() {
     opBtn.forEach(op => op.addEventListener('click', function() {
         operator = op.textContent;
         console.log(operator)
-        displayNumber()
+        displayOnScreen()
         takeNumber1 = false;
     }))
 }
-gettakeNumber1()
-getOperator()
 
 function getAnotherNumber() {
     numBtn.forEach(num => num.addEventListener('click', function() {
@@ -88,8 +96,23 @@ function getAnotherNumber() {
             anotherNumberArr.push(num.textContent);
             anotherNumber = +anotherNumberArr.join("").replaceAll(" ", "");
             console.log(anotherNumber);
-            displayNumber();
+            displayOnScreen();
         }
 }))
 }
+
+let equalbtn = document.querySelector(".operate") 
+
+function EvaluateResult() {
+equalbtn.addEventListener('click', function(){ 
+   
+    operate(operator)
+    displayOnScreen()
+})
+
+}
+
+gettakeNumber1()
+getOperator()
 getAnotherNumber()
+EvaluateResult()
