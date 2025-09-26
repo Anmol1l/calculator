@@ -24,8 +24,9 @@ let numberArr = [];
 let number;
 let anotherNumberArr = [];
 let anotherNumber;
-let takeNumber1 = true;
+let takeNumber1 = true; let takeNumber2 = false;
 let result;
+let resetAfterOperate = true;
 
 function operate(op) {
 
@@ -49,8 +50,8 @@ let numBtn = document.querySelectorAll(".num");
 
 function gettakeNumber1 () {
 numBtn.forEach(num => num.addEventListener('click', function() {
-        if (takeNumber1 == true) {
-            
+        if (takeNumber1 == true && takeNumber2 == false) {
+            result = undefined;
             numberArr.push(num.textContent);
             number = +numberArr.join("").replaceAll(" ", "");
             console.log(number)
@@ -64,7 +65,10 @@ let displayNum = document.querySelector("#number-display");
 let displayOp = document.querySelector("#operator-display");
 
 function displayOnScreen() {
+
+    if (takeNumber1 == true)  {
     displayNum.textContent = number;
+    }
     displayOp.textContent = operator;
 
     if (operator)
@@ -73,7 +77,7 @@ function displayOnScreen() {
     if (takeNumber1 == false)  
         displayNum.textContent = anotherNumber; 
 
-    if(result)
+    if(!(result === undefined))
         displayNum.textContent = result;
 
 }
@@ -87,12 +91,13 @@ function getOperator() {
         console.log(operator)
         displayOnScreen()
         takeNumber1 = false;
+        takeNumber2 = true;
     }))
 }
 
 function getAnotherNumber() {
     numBtn.forEach(num => num.addEventListener('click', function() {
-        if (takeNumber1 == false) {
+        if (takeNumber1 == false && takeNumber2 == true) {
             anotherNumberArr.push(num.textContent);
             anotherNumber = +anotherNumberArr.join("").replaceAll(" ", "");
             console.log(anotherNumber);
@@ -108,9 +113,25 @@ equalbtn.addEventListener('click', function(){
    
     operate(operator)
     displayOnScreen()
+    resetAll()
+    takeNumber1 = true;
+    takeNumber2 = false;
 })
 
 }
+
+function resetAll() {
+
+    number = 0
+    operator = undefined;
+    anotherNumber = 0;
+    numberArr.length = 0;
+    anotherNumberArr.length = 0;
+    displayOp.textContent = ""
+
+}
+
+
 
 gettakeNumber1()
 getOperator()
