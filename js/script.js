@@ -46,14 +46,22 @@ function operate(op) {
 
 
 let numBtn = document.querySelectorAll(".num");
+let decimalbtn =document.querySelector(".decimal")
 
 
 function gettakeNumber1 () {
 numBtn.forEach(num => num.addEventListener('click', function() {
+
         if (takeNumber1 == true && takeNumber2 == false) {
             result = undefined;
+            decimalbtn.disabled = false;
             numberArr.push(num.textContent);
-            number = +numberArr.join("").replaceAll(" ", "");
+
+            if(numberArr.includes(" . ")){
+                decimalbtn.disabled = true;
+            }
+
+            number = Number(numberArr.join("").replaceAll(" ", ""));
             console.log(number)
             displayOnScreen();
         }
@@ -66,7 +74,7 @@ let displayOp = document.querySelector("#operator-display");
 
 function displayOnScreen() {
 
-    if (takeNumber1 == true)  {
+    if (takeNumber1 == true && !isNaN(number))  {
     displayNum.textContent = number;
     }
     // displayOp.textContent = operator;
@@ -74,7 +82,7 @@ function displayOnScreen() {
     if (operator)
         displayNum.textContent = "";
 
-    if (takeNumber2 == true)  
+    if (takeNumber2 == true && !isNaN(number))
         displayNum.textContent = anotherNumber; 
 
     if(!(result === undefined))
@@ -98,9 +106,15 @@ function getOperator() {
 function getAnotherNumber() {
     numBtn.forEach(num => num.addEventListener('click', function() {
         if (takeNumber1 == false && takeNumber2 == true) {
+            decimalbtn.disabled = false;
             result = undefined;
+
             anotherNumberArr.push(num.textContent);
-            anotherNumber = +anotherNumberArr.join("").replaceAll(" ", "");
+
+            if(anotherNumberArr.includes(" . ")){
+                decimalbtn.disabled = true;
+            }
+            anotherNumber = Number(anotherNumberArr.join("").replaceAll(" ", ""));
             console.log(anotherNumber);
             displayOnScreen();
         }
@@ -129,10 +143,16 @@ function resetAll() {
     anotherNumber = 0;
     numberArr.length = 0;
     anotherNumberArr.length = 0;
-    displayOp.textContent = ""
+    // displayOp.textContent = ""
 
 }
 
+let clearBtn = document.querySelector(".clear")
+clearBtn.addEventListener('click', () => {
+    resetAll();
+    result = undefined;
+    displayNum.textContent = ""
+})
 
 
 gettakeNumber1()

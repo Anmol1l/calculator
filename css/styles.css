@@ -2,6 +2,7 @@
     border: 5px solid black;
     width: 500px;
     /* display: flex; */
+
 }
 .display {
     border-bottom: 3px solid red;
@@ -17,7 +18,7 @@
 
 .row {
     display: flex;
-
+    
 
 }
 .btn {
@@ -25,12 +26,24 @@
     border: 2px solid palegreen;
     padding: 50px;
     font-family: monospace;
+    flex-grow: 1;
 }
 
 .column {
     display: flex;
     flex-direction: column;
+    flex-grow: 1;
 }
 .buttons {
     display: flex;
+    /* flex-wrap: wrap; */
+}
+
+.extra{
+    display: flex;
+}
+.grow {
+    flex-grow: 1;
+    height: 100px;
+    padding: 5px;
 }
