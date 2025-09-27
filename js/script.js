@@ -69,12 +69,12 @@ function displayOnScreen() {
     if (takeNumber1 == true)  {
     displayNum.textContent = number;
     }
-    displayOp.textContent = operator;
+    // displayOp.textContent = operator;
 
     if (operator)
         displayNum.textContent = "";
 
-    if (takeNumber1 == false)  
+    if (takeNumber2 == true)  
         displayNum.textContent = anotherNumber; 
 
     if(!(result === undefined))
@@ -98,6 +98,7 @@ function getOperator() {
 function getAnotherNumber() {
     numBtn.forEach(num => num.addEventListener('click', function() {
         if (takeNumber1 == false && takeNumber2 == true) {
+            result = undefined;
             anotherNumberArr.push(num.textContent);
             anotherNumber = +anotherNumberArr.join("").replaceAll(" ", "");
             console.log(anotherNumber);
@@ -116,6 +117,7 @@ equalbtn.addEventListener('click', function(){
     resetAll()
     takeNumber1 = true;
     takeNumber2 = false;
+    number = result
 })
 
 }
