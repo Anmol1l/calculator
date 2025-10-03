@@ -47,6 +47,7 @@ function operate(op) {
 
 let numBtn = document.querySelectorAll(".num");
 let decimalbtn =document.querySelector(".decimal")
+let backspaceBtn = document.querySelector(".backspace")
 
 
 function gettakeNumber1 () {
@@ -55,6 +56,8 @@ numBtn.forEach(num => num.addEventListener('click', function() {
         if (takeNumber1 == true && takeNumber2 == false) {
             result = undefined;
             decimalbtn.disabled = false;
+            backspaceBtn.disabled = false;
+
             numberArr.push(num.textContent);
 
             if(numberArr.includes(" . ")){
@@ -70,7 +73,7 @@ numBtn.forEach(num => num.addEventListener('click', function() {
 
 
 let displayNum = document.querySelector("#number-display");
-let displayOp = document.querySelector("#operator-display");
+// let displayOp = document.querySelector("#operator-display");
 
 function displayOnScreen() {
 
@@ -79,11 +82,13 @@ function displayOnScreen() {
     }
     // displayOp.textContent = operator;
 
-    if (operator)
-        displayNum.textContent = "";
+    // if (operator)
+    //     displayNum.textContent = "";
 
-    if (takeNumber2 == true && !isNaN(number))
+    if (takeNumber2 == true && !isNaN(number)) {
+        displayNum.textContent = "";
         displayNum.textContent = anotherNumber; 
+    }
 
     if(!(result === undefined))
         displayNum.textContent = result;
@@ -107,6 +112,7 @@ function getAnotherNumber() {
     numBtn.forEach(num => num.addEventListener('click', function() {
         if (takeNumber1 == false && takeNumber2 == true) {
             decimalbtn.disabled = false;
+            backspaceBtn.disabled = false;
             result = undefined;
 
             anotherNumberArr.push(num.textContent);
@@ -125,6 +131,8 @@ let equalbtn = document.querySelector(".operate")
 
 function EvaluateResult() {
 equalbtn.addEventListener('click', function(){ 
+
+    if (number || anotherNumber) {
    
     operate(operator)
     displayOnScreen()
@@ -132,6 +140,9 @@ equalbtn.addEventListener('click', function(){
     takeNumber1 = true;
     takeNumber2 = false;
     number = result
+    backspaceBtn.disabled = true;
+
+    }
 })
 
 }
@@ -154,6 +165,22 @@ clearBtn.addEventListener('click', () => {
     displayNum.textContent = ""
 })
 
+backspaceBtn.addEventListener('click', () => {
+    if (takeNumber1 == true && takeNumber2 == false){
+        numberArr.pop();
+        number = Number(numberArr.join("").replaceAll(" ", ""));
+        displayOnScreen();
+    }
+    else if(takeNumber1 == false && takeNumber2 == true) {
+        anotherNumberArr.pop();
+        anotherNumber = Number(anotherNumberArr.join("").replaceAll(" ", ""));
+        displayOnScreen();
+    }
+    else if (result) {
+        backspaceBtn.disabled = true;
+    }
+
+})
 
 gettakeNumber1()
 getOperator()
