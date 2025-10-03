@@ -30,16 +30,16 @@ let resetAfterOperate = true;
 
 function operate(op) {
 
-    if (op == " + " ) {
+    if (op == "+" ) {
         result = add(number, anotherNumber);
     }
-    else if (op == " - "){
+    else if (op == "-"){
         result = subtract(number, anotherNumber);
     }
-    else if (op == " * "){
+    else if (op == "*"){
         result = multiply (number, anotherNumber);
     }
-    else if (op == " / "){
+    else if (op == "/"){
         result = divide(number, anotherNumber);
     }
 }
@@ -85,7 +85,7 @@ function displayOnScreen() {
     // if (operator)
     //     displayNum.textContent = "";
 
-    if (takeNumber2 == true && !isNaN(number)) {
+    if (takeNumber2 == true && !isNaN(anotherNumber)) {
         displayNum.textContent = "";
         displayNum.textContent = anotherNumber; 
     }
@@ -102,7 +102,6 @@ function getOperator() {
     opBtn.forEach(op => op.addEventListener('click', function() {
         operator = op.textContent;
         console.log(operator)
-        displayOnScreen()
         takeNumber1 = false;
         takeNumber2 = true;
     }))
@@ -130,7 +129,7 @@ function getAnotherNumber() {
 let equalbtn = document.querySelector(".operate") 
 
 function EvaluateResult() {
-equalbtn.addEventListener('click', function(){ 
+equalbtn.addEventListener('click', function result(){ 
 
     if (number || anotherNumber) {
    
@@ -186,3 +185,42 @@ gettakeNumber1()
 getOperator()
 getAnotherNumber()
 EvaluateResult()
+
+
+// function keyboardSupport() {
+
+// }
+
+document.addEventListener('keyup', function(e) {
+  let keyNumber = parseInt(e.key);
+  if (takeNumber1 == true && takeNumber2 == false && !isNaN(keyNumber)){
+    numberArr.push(keyNumber)
+    number = Number(numberArr.join("").replaceAll(" ", ""));
+    displayOnScreen()
+  }
+});
+
+document.addEventListener('keyup', function(e) {
+    let keyOperator = e.key;
+    if (keyOperator == "+" || keyOperator == "-" || keyOperator == "*" || keyOperator == "/")
+        {
+        operator = keyOperator;
+        takeNumber1 = false;
+        takeNumber2 = true;
+        }
+
+})
+
+document.addEventListener('keyup', function(e) {
+  let keyAnotherNumber = parseInt(e.key);
+  if (takeNumber1 == false && takeNumber2 == true && !isNaN(keyAnotherNumber)){
+    anotherNumberArr.push(keyAnotherNumber)
+    anotherNumber = Number(anotherNumberArr.join("").replaceAll(" ", ""));
+    displayOnScreen();
+  }
+});
+
+// document.addEventListener('keyup', function(e) {
+//     if (e.key == 'Enter')
+//         result()
+// })
