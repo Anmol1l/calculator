@@ -60,7 +60,7 @@ numBtn.forEach(num => num.addEventListener('click', function() {
 
             numberArr.push(num.textContent);
 
-            if(numberArr.includes(" . ")){
+            if(numberArr.includes(".")){
                 decimalbtn.disabled = true;
             }
 
@@ -73,17 +73,12 @@ numBtn.forEach(num => num.addEventListener('click', function() {
 
 
 let displayNum = document.querySelector("#number-display");
-// let displayOp = document.querySelector("#operator-display");
 
 function displayOnScreen() {
 
     if (takeNumber1 == true && !isNaN(number))  {
     displayNum.textContent = number;
     }
-    // displayOp.textContent = operator;
-
-    // if (operator)
-    //     displayNum.textContent = "";
 
     if (takeNumber2 == true && !isNaN(anotherNumber)) {
         displayNum.textContent = "";
@@ -116,7 +111,7 @@ function getAnotherNumber() {
 
             anotherNumberArr.push(num.textContent);
 
-            if(anotherNumberArr.includes(" . ")){
+            if(anotherNumberArr.includes(".")){
                 decimalbtn.disabled = true;
             }
             anotherNumber = Number(anotherNumberArr.join("").replaceAll(" ", ""));
@@ -129,9 +124,9 @@ function getAnotherNumber() {
 let equalbtn = document.querySelector(".operate") 
 
 function EvaluateResult() {
-equalbtn.addEventListener('click', function result(){ 
+equalbtn.addEventListener('click', function (){ 
 
-    if (number || anotherNumber) {
+    if (number && anotherNumber) {
    
     operate(operator)
     displayOnScreen()
@@ -153,7 +148,6 @@ function resetAll() {
     anotherNumber = 0;
     numberArr.length = 0;
     anotherNumberArr.length = 0;
-    // displayOp.textContent = ""
 
 }
 
@@ -187,17 +181,30 @@ getAnotherNumber()
 EvaluateResult()
 
 
-// function keyboardSupport() {
-
-// }
+const allowedNumbers = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '.']
 
 document.addEventListener('keyup', function(e) {
-  let keyNumber = parseInt(e.key);
-  if (takeNumber1 == true && takeNumber2 == false && !isNaN(keyNumber)){
-    numberArr.push(keyNumber)
-    number = Number(numberArr.join("").replaceAll(" ", ""));
-    displayOnScreen()
+  let keyNumber = e.key;
+  if (allowedNumbers.includes(keyNumber)) {
+
+    if (takeNumber1 == true && takeNumber2 == false){
+
+        result = undefined;
+        decimalbtn.disabled = false;
+        backspaceBtn.disabled = false;
+
+        numberArr.push(keyNumber)
+    
+
+        if(numberArr.indexOf(".") !== numberArr.lastIndexOf(".")){
+        numberArr.pop()
+        }
+
+
+        number = Number(numberArr.join("").replaceAll(" ", ""));
+        displayOnScreen()
   }
+}
 });
 
 document.addEventListener('keyup', function(e) {
@@ -212,15 +219,58 @@ document.addEventListener('keyup', function(e) {
 })
 
 document.addEventListener('keyup', function(e) {
-  let keyAnotherNumber = parseInt(e.key);
-  if (takeNumber1 == false && takeNumber2 == true && !isNaN(keyAnotherNumber)){
-    anotherNumberArr.push(keyAnotherNumber)
-    anotherNumber = Number(anotherNumberArr.join("").replaceAll(" ", ""));
-    displayOnScreen();
+  let keyAnotherNumber =e.key;
+  if (allowedNumbers.includes(keyAnotherNumber)){
+
+    if (takeNumber1 == false && takeNumber2 == true){
+
+        decimalbtn.disabled = false;
+        backspaceBtn.disabled = false;
+        result = undefined;
+
+        anotherNumberArr.push(keyAnotherNumber)
+
+        if(numberArr.indexOf(".") !== numberArr.lastIndexOf(".")){
+        numberArr.pop()
+        }
+
+        anotherNumber = Number(anotherNumberArr.join("").replaceAll(" ", ""));
+        displayOnScreen();
   }
+}
 });
 
-// document.addEventListener('keyup', function(e) {
-//     if (e.key == 'Enter')
-//         result()
-// })
+document.addEventListener('keyup', function(e) {
+    if (e.key == 'Enter'){
+
+        if (number && anotherNumber) {
+            operate(operator)
+            displayOnScreen()
+            resetAll()
+            takeNumber1 = true;
+            takeNumber2 = false;
+            number = result
+            backspaceBtn.disabled = true;
+    }
+    }
+})
+
+document.addEventListener('keyup', function(e) {
+
+    if(e.key == "Backspace") {
+        
+        if (takeNumber1 == true && takeNumber2 == false){
+
+        numberArr.pop();
+        number = Number(numberArr.join("").replaceAll(" ", ""));
+        displayOnScreen();
+
+        }
+        else if(takeNumber1 == false && takeNumber2 == true) {
+            anotherNumberArr.pop();
+            anotherNumber = Number(anotherNumberArr.join("").replaceAll(" ", ""));
+            displayOnScreen();
+        }
+        }
+
+})
