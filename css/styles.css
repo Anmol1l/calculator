@@ -1,15 +1,16 @@
 #calc-body {
-    border: 5px solid black;
+    border: 20px solid rgb(44, 7, 120);
     width: 500px;
+    border-radius: 15px;
     /* display: flex; */
 
 }
 .display {
-    border-bottom: 3px solid red;
+    border-bottom: 3px solid rgb(0, 0, 0);
     padding: 25px;
     font-size: 25px;
     display: flex;
-    height: 30px;
+    height: 40px;
 }
 
 #number-display {
@@ -21,12 +22,20 @@
     
 
 }
+
+.operators {
+    display: flex;
+    flex-grow: 1;
+}
+
 .btn {
     font-size: 30px;
-    border: 2px solid palegreen;
+    border: 2px solid rgb(0, 0, 0);
     padding: 50px;
     font-family: monospace;
-    flex-grow: 1;
+    flex-grow: 2;
+    background-color: rgb(177, 172, 172);
+    color: black;
 }
 
 .column {
@@ -36,14 +45,19 @@
 }
 .buttons {
     display: flex;
-    /* flex-wrap: wrap; */
 }
 
 .extra{
     display: flex;
+    border-top: 25px solid rgb(44, 7, 120);
 }
-.grow {
+
+.delBtn {
     flex-grow: 1;
     height: 100px;
     padding: 5px;
+}
+
+.clear {
+    flex-grow: 2;
 }
